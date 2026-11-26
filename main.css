@@ -1,0 +1,220 @@
+/* Toast / Alerta centralizado no topo */
+.alerta-toast {
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    padding: 5px 2px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    z-index: 9999;
+    opacity: 0;
+    transform: translate(-50%, -20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+    text-align: center;
+    max-width: calc(100vw - 500px);
+}
+
+.alerta-toast.mostrar {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* Variações de cor por tipo de alerta */
+.alerta-toast.alerta-erro {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border-left: 5px solid #ef4444;
+    border-right: 5px solid #ef4444;
+    border-top: 5px solid #ef4444;
+    border-bottom: 5px solid #ef4444;
+}
+
+.alerta-toast.alerta-sucesso {
+    background-color: #dcfce7;
+    color: #166534;
+    border-left: 5px solid #10b981;
+    border-right: 5px solid #10b981;
+    border-top: 5px solid #10b981;
+    border-bottom: 5px solid #10b981;
+}
+
+.alerta-toast.alerta-info {
+    background-color: #dbeafe;
+    color: #1e40af;
+    border-left: 5px solid #3b82f6;
+}
+
+
+
+
+/* Reset básico e fonte moderna */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #f0f4f8;
+    color: #334155;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 100px 20px;
+    min-height: 100vh;
+    gap: 24px;
+}
+
+/* Estilização dos dois blocos (Formulário e Tabela) como "Cards" */
+body > div {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 600px;
+    padding: 24px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* Primeiro Card: Área de cadastro */
+body > div:first-of-type {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#nome {
+    font-weight: 600;
+    font-size: 1rem;
+    color: #1e293b;
+}
+
+#nomeUser {
+    flex: 1;
+    min-width: 200px;
+    padding: 10px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#nomeUser:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Botão Salvar */
+body > div:first-of-type button {
+    background-color: #3b82f6;
+    color: #ffffff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+body > div:first-of-type button:hover {
+    background-color: #2563eb;
+}
+
+body > div:first-of-type button:active {
+    transform: scale(0.97);
+}
+
+/* Segundo Card: Tabela */
+#tabela {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+#tabela th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 14px 16px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+#tabela th:last-child,
+#tabela td:last-child {
+    text-align: right;
+    width: 180px;
+}
+
+#tabela td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.95rem;
+    color: #1e293b;
+}
+
+#tabela tr:last-child td {
+    border-bottom: none;
+}
+
+#tabela tr:hover td {
+    background-color: #f8fafc;
+}
+
+/* Botões de Ação gerados pelo JavaScript (.btn, .btn-success, .btn-danger) */
+.btn {
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+.btn-success {
+    background-color: #10b981;
+    margin-right: 4px;
+}
+
+.btn-danger {
+    background-color: #ef4444;
+}
+
+/* Responsividade para telas pequenas (celulares) */
+@media (max-width: 480px) {
+    body > div:first-of-type {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #tabela th:last-child,
+    #tabela td:last-child {
+        width: auto;
+        text-align: center;
+    }
+
+    .btn {
+        display: block;
+        width: 100%;
+        margin-bottom: 4px;
+    }
+}
